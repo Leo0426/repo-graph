@@ -102,7 +102,8 @@ type OperationsReport = Awaited<ReturnType<typeof diagnosticReport>>;
 
 const zh: Record<string, string> = {
     settingsGeneral: '常规', settingsManagement: '管理', settingsModels: '模型配置', settingsProfile: '个人资料', wikiSettings: '知识库设置',
-    connectTitle: '连接到工作台', connectDescription: '使用已批准的账号或本地管理员令牌登录。', token: '访问令牌', connect: '连接',
+    graphTitle: '看清代码依赖', graphIntro: '从入口文件追踪模块引用，判断一次改动会影响哪些文件。', graphExample: '示例仓库',
+    connectTitle: '登录工作台', connectDescription: '使用已批准的账号或本地管理员令牌。', token: '访问令牌', connect: '登录',
     navigation: '工作台导航', workspace: '工作空间', repositories: '仓库工作台', explore: '代码理解', search: '代码搜索',
     graph: '代码图谱', evidence: '证据包', local: '本地环境', menu: '菜单', repository: '仓库',
     light: '浅色', dark: '深色', disconnect: '断开连接', refresh: '刷新列表',

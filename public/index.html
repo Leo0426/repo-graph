@@ -12,13 +12,67 @@
 </head>
 <body>
     <header class="login" id="login">
-        <div class="login-card">
-            <div class="login-header">
-                <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>RepoGraph</span></div>
-                <button type="button" data-language aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></button>
+        <div class="login-scene">
+            <div class="brand"><span class="brand-mark" aria-hidden="true"></span>RepoGraph</div>
+            <div class="login-preview">
+                <h2 data-text="graphTitle">Explore code dependencies</h2>
+                <p data-text="graphIntro">Trace imports from the entry point and see which files a change could affect.</p>
+                <svg class="login-graph" viewBox="0 0 668 344" aria-hidden="true">
+                    <defs>
+                        <marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M0 0 10 5 0 10Z" fill="#95baff"/>
+                        </marker>
+                        <g id="graph-file">
+                            <rect width="176" height="70" rx="11"/>
+                            <rect x="15" y="20" width="30" height="30" rx="5" fill="currentColor" stroke="none"/>
+                            <text x="21" y="42" fill="#122343" stroke="none" font-size="15" font-weight="bold">TS</text>
+                        </g>
+                    </defs>
+                    <g fill="none" stroke="#95baff" stroke-width="2" marker-end="url(#graph-arrow)">
+                        <path d="M184 172 C223 172 204 89 244 89"/>
+                        <path d="M184 172 C223 172 204 255 244 255"/>
+                        <path d="M423 89 C453 89 452 43 481 43"/>
+                        <path d="M423 255 C455 255 450 172 481 172"/>
+                        <path d="M423 255 C453 255 452 301 481 301"/>
+                    </g>
+                    <g class="graph-entry" transform="translate(8 137)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">main.ts<tspan x="57" dy="21">src</tspan></text>
+                    </g>
+                    <g class="graph-module" transform="translate(247 54)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">router.ts<tspan x="57" dy="21">src/http</tspan></text>
+                    </g>
+                    <g class="graph-module" transform="translate(247 220)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">search.ts<tspan x="57" dy="21">src/core</tspan></text>
+                    </g>
+                    <g class="graph-leaf" transform="translate(484 8)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">auth.ts<tspan x="57" dy="21">src/http</tspan></text>
+                    </g>
+                    <g class="graph-leaf" transform="translate(484 137)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">indexer.ts<tspan x="57" dy="21">src/core</tspan></text>
+                    </g>
+                    <g class="graph-leaf" transform="translate(484 266)">
+                        <use href="#graph-file"/>
+                        <text x="57" y="31">store.ts<tspan x="57" dy="21">src/db</tspan></text>
+                    </g>
+                </svg>
             </div>
-            <h1 data-text="connectTitle">Connect to your workspace</h1>
-            <p data-text="connectDescription">Sign in with an approved account or a local administrator token.</p>
+            <div class="login-caption">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+                    <path d="M6 9v6m12-6q0 6-12 6"/>
+                </svg>
+                atlas-search / main <span data-text="graphExample">Example repository</span>
+            </div>
+        </div>
+        <button class="login-language" type="button" data-language aria-label="Switch to Chinese" title="Switch to Chinese"><span lang="zh-CN">中文</span></button>
+        <div class="login-card">
+            <h1 data-text="connectTitle">Sign in to RepoGraph</h1>
+            <p data-text="connectDescription">Use an approved account or a local admin token.</p>
             <form id="login-form">
                 <label><span data-text="method">Sign-in method</span><select id="login-method"><option value="account" data-text="account">Account</option><option value="token" data-text="token">Access token</option></select></label>
                 <div class="credential-fields" id="account-credentials">
@@ -26,7 +80,7 @@
                     <label><span data-text="password">Password</span><input id="password" type="password" required maxlength="72" autocomplete="current-password"></label>
                 </div>
                 <label id="token-credentials" hidden><span data-text="token">Access token</span><input id="token" type="password" autocomplete="off" disabled></label>
-                <button class="primary" type="submit" data-text="connect">Connect</button>
+                <button class="primary" type="submit" data-text="connect">Sign in</button>
             </form>
             <p class="notice" id="login-status" role="status" hidden></p>
             <details class="registration">
